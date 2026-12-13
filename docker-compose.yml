@@ -1,0 +1,19 @@
+services:
+  tokgrab:
+    build: .
+    image: tokgrab:latest
+    restart: unless-stopped
+    init: true
+    ports:
+      # BIND_ADDR=127.0.0.1 keeps the app private when a reverse proxy is used.
+      - "${BIND_ADDR:-0.0.0.0}:${APP_PORT:-3000}:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      # Set TRUST_PROXY=1 only when Caddy/Nginx sits in front of the app.
+      TRUST_PROXY: "${TRUST_PROXY:-0}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp

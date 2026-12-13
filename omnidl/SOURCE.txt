@@ -1,0 +1,2 @@
+Engine files copied unmodified from https://github.com/DzarelDeveloper/OmniDL (commit a9d4ba8).
+Adapter to this site: ../omnidl-bridge.js

@@ -1,0 +1,20 @@
+{
+  "name": "tokgrab",
+  "version": "1.5.0",
+  "private": true,
+  "description": "TikTok, Pinterest, Facebook, Threads, Instagram, VK, Vimeo and Dailymotion media downloader — Node.js web app powered by OmniDL, yt-dlp and gallery-dl",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/server.test.js test/omnidl.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "ipaddr.js": "^2.2.0"
+  },
+  "license": "MIT"
+}
